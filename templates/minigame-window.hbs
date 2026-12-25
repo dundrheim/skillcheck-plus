@@ -1,0 +1,72 @@
+<div class="skillcheck-window {{#if isSpectator}}is-spectator{{/if}}">
+  <header class="skillcheck-hud">
+    <div class="skillcheck-hud-info">
+      <span class="skillcheck-badge"><i class="{{gameIcon}}"></i> {{gameLabel}}</span>
+      <span class="skillcheck-badge">{{difficultyLabel}}</span>
+      {{#if isSpectator}}
+      <span class="skillcheck-badge is-spectator-badge"><i class="fa-solid fa-eye"></i> Espectador</span>
+      {{/if}}
+    </div>
+    <div class="skillcheck-hud-stats">
+      <span class="skillcheck-stat" title="Falhas">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <strong class="skillcheck-hud-fails">{{fails}} / {{maxFails}}</strong>
+      </span>
+      <span class="skillcheck-stat" title="Tempo restante">
+        <i class="fa-solid fa-clock"></i>
+        <strong class="skillcheck-hud-timer">--</strong>
+      </span>
+    </div>
+  </header>
+
+  <div class="skillcheck-timer-track">
+    <div class="skillcheck-timer-fill"></div>
+  </div>
+
+  {{#if isWaiting}}
+  <div class="skillcheck-panel">
+    {{#if title}}
+    <h3 class="skillcheck-panel-title">{{title}}</h3>
+    {{/if}}
+    <p class="skillcheck-panel-sub">{{gameSubtitle}} • Alvo: <strong>{{playerName}}</strong></p>
+    {{#if isSpectator}}
+    <p class="skillcheck-waiting-note">Aguardando <strong>{{playerName}}</strong> clicar em Iniciar...</p>
+    {{else}}
+    <p class="skillcheck-waiting-note">O cronômetro só começa quando você clicar abaixo.</p>
+    <button type="button" class="skillcheck-btn skillcheck-btn-primary skillcheck-btn-lg" data-action="begin">
+      <i class="fa-solid fa-play"></i> Iniciar
+    </button>
+    {{/if}}
+  </div>
+  {{/if}}
+
+  {{#if isRunning}}
+  <div class="skillcheck-stage"></div>
+  {{/if}}
+
+  {{#if isFinished}}
+  <div class="skillcheck-panel skillcheck-verdict {{#if isSuccess}}is-success{{else}}is-failure{{/if}}">
+    <div class="skillcheck-verdict-label">{{verdictLabel}}</div>
+    <div class="skillcheck-verdict-meta">
+      <span><strong>Falhas:</strong> {{fails}} / {{maxFails}}</span>
+      <span><strong>Tempo:</strong> {{timeFormatted}}</span>
+    </div>
+    <button type="button" class="skillcheck-btn" data-action="closeWindow">Fechar</button>
+  </div>
+  {{/if}}
+
+  {{#if isAborted}}
+  <div class="skillcheck-panel">
+    <p class="skillcheck-waiting-note">{{abortLabel}}</p>
+    <button type="button" class="skillcheck-btn" data-action="closeWindow">Fechar</button>
+  </div>
+  {{/if}}
+
+  {{#if canCancel}}
+  <footer class="skillcheck-footer">
+    <button type="button" class="skillcheck-btn skillcheck-btn-danger" data-action="cancelSession">
+      <i class="fa-solid fa-ban"></i> Cancelar desafio
+    </button>
+  </footer>
+  {{/if}}
+</div>

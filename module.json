@@ -1,0 +1,22 @@
+{
+  "id": "skillcheck-plus",
+  "title": "Skillcheck+",
+  "description": "5 minigames genéricos e rápidos (Memória, Conexão, Timing, Digitação e Button Mash) com modo espectador em tempo real para Foundry VTT v14.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "Skillcheck+ Contributors"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371"
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/skillcheck-plus.css"
+  ],
+  "socket": true
+}

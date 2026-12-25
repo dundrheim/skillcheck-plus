@@ -1,0 +1,49 @@
+<form class="skillcheck-launcher">
+  <div class="skillcheck-field">
+    <label for="sc-game">Minigame</label>
+    <select id="sc-game" name="gameType">
+      {{#each games}}
+      <option value="{{id}}">{{label}} — {{subtitle}}</option>
+      {{/each}}
+    </select>
+  </div>
+
+  <div class="skillcheck-row-2">
+    <div class="skillcheck-field">
+      <label for="sc-difficulty">Dificuldade</label>
+      <select id="sc-difficulty" name="difficulty">
+        {{#each difficulties}}
+        <option value="{{id}}">{{label}}</option>
+        {{/each}}
+      </select>
+    </div>
+
+    <div class="skillcheck-field">
+      <label for="sc-max-fails">Falhas permitidas</label>
+      <input id="sc-max-fails" name="maxFails" type="number" min="0" max="5" value="{{defaultMaxFails}}" />
+    </div>
+  </div>
+
+  <div class="skillcheck-field">
+    <label for="sc-target">Jogador alvo</label>
+    <select id="sc-target" name="targetUserId">
+      {{#each users}}
+      <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+      {{/each}}
+    </select>
+  </div>
+
+  <div class="skillcheck-field">
+    <label for="sc-title">Título / Contexto (opcional)</label>
+    <input id="sc-title" name="title" type="text" maxlength="60" placeholder="Ex: Terminal de Segurança — MI13" />
+  </div>
+
+  <label class="skillcheck-checkbox">
+    <input type="checkbox" name="spectate" checked />
+    <span>Mostrar em tempo real para os outros jogadores (Modo Espectador)</span>
+  </label>
+
+  <button type="button" class="skillcheck-btn skillcheck-btn-primary" data-action="launch">
+    <i class="fa-solid fa-play"></i> Iniciar
+  </button>
+</form>

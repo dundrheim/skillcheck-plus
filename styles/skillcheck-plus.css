@@ -1,0 +1,339 @@
+.skillcheck-app .window-content {
+  padding: 0;
+}
+
+.skillcheck-launcher,
+.skillcheck-window {
+  --sc-accent: #22d3ee;
+  --sc-success: #10b981;
+  --sc-danger: #ef4444;
+  --sc-surface: rgba(15, 23, 42, 0.08);
+  --sc-border: rgba(148, 163, 184, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.9rem;
+}
+
+.theme-dark .skillcheck-launcher,
+.theme-dark .skillcheck-window {
+  --sc-surface: rgba(255, 255, 255, 0.06);
+  --sc-border: rgba(255, 255, 255, 0.16);
+}
+
+.skillcheck-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.skillcheck-field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.skillcheck-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.skillcheck-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.skillcheck-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid var(--sc-border);
+  background: var(--sc-surface);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.skillcheck-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.skillcheck-btn-primary {
+  background: #0284c7;
+  border-color: #0ea5e9;
+  color: #fff;
+}
+
+.skillcheck-btn-danger {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(239, 68, 68, 0.55);
+  color: #fecaca;
+}
+
+.skillcheck-btn-lg {
+  padding: 0.65rem 1.4rem;
+  font-size: 1rem;
+}
+
+.skillcheck-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.skillcheck-hud-info,
+.skillcheck-hud-stats {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.skillcheck-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid var(--sc-border);
+  background: var(--sc-surface);
+}
+
+.skillcheck-badge.is-spectator-badge {
+  border-color: rgba(245, 158, 11, 0.6);
+  color: #f59e0b;
+}
+
+.skillcheck-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.skillcheck-timer-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--sc-surface);
+  overflow: hidden;
+}
+
+.skillcheck-timer-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #0ea5e9, #22d3ee);
+  transition: width 60ms linear;
+}
+
+.skillcheck-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.4rem 1rem;
+  border: 1px solid var(--sc-border);
+  border-radius: 8px;
+  background: var(--sc-surface);
+  text-align: center;
+}
+
+.skillcheck-panel-title { margin: 0; font-size: 1.15rem; }
+.skillcheck-panel-sub,
+.skillcheck-waiting-note { margin: 0; font-size: 0.88rem; opacity: 0.88; }
+
+.skillcheck-verdict.is-success { border-color: var(--sc-success); }
+.skillcheck-verdict.is-failure { border-color: var(--sc-danger); }
+.skillcheck-verdict-label { font-size: 1.5rem; font-weight: 800; letter-spacing: 0.08em; }
+.skillcheck-verdict.is-success .skillcheck-verdict-label { color: var(--sc-success); }
+.skillcheck-verdict.is-failure .skillcheck-verdict-label { color: var(--sc-danger); }
+.skillcheck-verdict-meta { display: flex; gap: 1rem; font-size: 0.9rem; }
+
+.skillcheck-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.skillcheck-game-status {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0.9;
+}
+
+.skillcheck-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Memória */
+.skillcheck-memory { display: flex; flex-direction: column; align-items: center; gap: 0.65rem; width: 100%; }
+.skillcheck-memory-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--sc-grid-size, 4), 1fr);
+  gap: 4px;
+  width: min(360px, 100%);
+  aspect-ratio: 1;
+}
+.skillcheck-memory-tile {
+  border: 1px solid var(--sc-border);
+  border-radius: 5px;
+  background: var(--sc-surface);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.skillcheck-memory-tile.is-lit { background: var(--sc-tile-color); border-color: rgba(255,255,255,0.45); }
+.skillcheck-memory-tile.is-solved { box-shadow: inset 0 0 0 2px #fff; }
+.skillcheck-memory-palette { display: flex; gap: 0.45rem; }
+.skillcheck-memory-swatch {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background: var(--sc-tile-color);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.skillcheck-memory-swatch.is-active { border-color: #fff; transform: translateY(-2px); }
+
+/* Conexão */
+.skillcheck-connection { display: flex; flex-direction: column; align-items: center; gap: 0.65rem; width: 100%; }
+.skillcheck-conn-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--sc-grid-size, 4), 1fr);
+  gap: 3px;
+  width: min(380px, 100%);
+  aspect-ratio: 1;
+}
+.skillcheck-conn-tile {
+  position: relative;
+  border: 1px solid var(--sc-border);
+  border-radius: 5px;
+  background: rgba(15, 23, 42, 0.35);
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+}
+.skillcheck-conn-tile.is-locked { cursor: default; border-color: rgba(245, 158, 11, 0.65); }
+.skillcheck-conn-tile.is-start { border-color: var(--sc-success); }
+.skillcheck-conn-tile.is-end { border-color: #38bdf8; }
+.skillcheck-conn-tile.is-waypoint { border-color: #f59e0b; }
+.skillcheck-pipe-rot { width: 100%; height: 100%; transition: transform 140ms ease-out; }
+.skillcheck-pipe-svg { width: 100%; height: 100%; display: block; }
+.skillcheck-pipe-svg line { stroke: #64748b; stroke-width: 18; stroke-linecap: round; }
+.skillcheck-pipe-svg circle { fill: #64748b; }
+.skillcheck-conn-tile.is-powered .skillcheck-pipe-svg line { stroke: #22d3ee; }
+.skillcheck-conn-tile.is-powered .skillcheck-pipe-svg circle { fill: #67e8f9; }
+.skillcheck-conn-tag {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 2px #000;
+}
+
+/* Timing */
+.skillcheck-timing { display: flex; flex-direction: column; gap: 0.65rem; width: 100%; }
+.skillcheck-timing-bar {
+  position: relative;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--sc-border);
+  background: var(--sc-surface);
+  overflow: hidden;
+}
+.skillcheck-timing-bar.is-active { border-color: var(--sc-accent); }
+.skillcheck-timing-bar.is-hit { border-color: var(--sc-success); background: rgba(16, 185, 129, 0.14); }
+.skillcheck-timing-zone { position: absolute; top: 0; bottom: 0; background: rgba(16, 185, 129, 0.35); border-inline: 2px solid var(--sc-success); }
+.skillcheck-timing-marker { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 6px #22d3ee; }
+.skillcheck-timing-label { position: relative; z-index: 2; font-size: 0.72rem; font-weight: 700; padding-left: 0.45rem; line-height: 28px; opacity: 0.85; }
+
+/* Digitação */
+.skillcheck-typing { display: flex; flex-direction: column; gap: 0.6rem; width: 100%; }
+.skillcheck-typing-list { display: flex; flex-direction: column; gap: 0.4rem; }
+.skillcheck-typing-row {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid var(--sc-border);
+  background: var(--sc-surface);
+}
+.skillcheck-typing-row.is-active { border-color: var(--sc-accent); }
+.skillcheck-typing-row.is-done { border-color: var(--sc-success); opacity: 0.7; }
+.skillcheck-typing-row.is-error { border-color: var(--sc-danger); }
+.skillcheck-typing-prompt { font-family: monospace; font-weight: 700; letter-spacing: 0.08em; }
+.skillcheck-typing-input { font-family: monospace; text-transform: uppercase; letter-spacing: 0.08em; }
+.skillcheck-typing-options { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.skillcheck-typing-opt { padding: 0.25rem 0.55rem; border-radius: 5px; border: 1px solid var(--sc-border); background: var(--sc-surface); cursor: pointer; font-weight: 700; font-size: 0.78rem; }
+.skillcheck-typing-opt.is-picked { border-color: var(--sc-accent); }
+
+/* Button Mash */
+.skillcheck-mash { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; width: 100%; padding: 0.5rem 0; }
+.skillcheck-mash-pct { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.skillcheck-mash-bar { width: 100%; height: 28px; border-radius: 999px; border: 1px solid var(--sc-border); background: var(--sc-surface); overflow: hidden; }
+.skillcheck-mash-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #f59e0b, #10b981); }
+.skillcheck-mash-btn { padding: 0.65rem 2rem; font-size: 1rem; }
+.skillcheck-key-hint {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 5px;
+  border: 1px solid var(--sc-border);
+  background: var(--sc-surface);
+  font-weight: 700;
+  font-size: 0.78rem;
+  transition: transform 60ms ease;
+}
+.skillcheck-key-hint.is-pressed { transform: scale(0.92); border-color: var(--sc-accent); }
+
+/* Chat card */
+.skillcheck-chat-card {
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  border-left: 4px solid #64748b;
+  border-radius: 6px;
+  padding: 0.5rem 0.65rem;
+  background: rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.skillcheck-chat-card.is-success { border-left-color: #10b981; }
+.skillcheck-chat-card.is-failure { border-left-color: #ef4444; }
+.skillcheck-chat-header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.skillcheck-chat-game { font-weight: 700; }
+.skillcheck-chat-badge { font-size: 0.72rem; font-weight: 800; padding: 0.1rem 0.45rem; border-radius: 999px; background: rgba(100,116,139,0.25); }
+.skillcheck-chat-card.is-success .skillcheck-chat-badge { color: #10b981; }
+.skillcheck-chat-card.is-failure .skillcheck-chat-badge { color: #ef4444; }
+.skillcheck-chat-title { font-size: 0.85rem; opacity: 0.9; }
+.skillcheck-chat-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 0.15rem 0.5rem; font-size: 0.8rem; }
+
+@keyframes skillcheck-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+.skillcheck-shake { animation: skillcheck-shake 180ms ease-in-out; }

@@ -1,0 +1,15 @@
+<div class="skillcheck-chat-card {{#if success}}is-success{{else}}is-failure{{/if}}">
+  <div class="skillcheck-chat-header">
+    <span class="skillcheck-chat-game"><i class="{{gameIcon}}"></i> {{gameLabel}}</span>
+    <span class="skillcheck-chat-badge">{{statusLabel}}</span>
+  </div>
+  {{#if title}}
+  <div class="skillcheck-chat-title">{{title}}</div>
+  {{/if}}
+  <div class="skillcheck-chat-meta">
+    <span><strong>Jogador:</strong> {{playerName}}</span>
+    <span><strong>Dificuldade:</strong> {{difficultyLabel}}</span>
+    <span><strong>Falhas:</strong> {{fails}} / {{maxFails}}</span>
+    <span><strong>Tempo:</strong> {{timeFormatted}}</span>
+  </div>
+</div>
